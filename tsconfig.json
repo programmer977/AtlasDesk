@@ -1,7 +1,13 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
+        "module": "NodeNext",
         "target": "es2025",
+        "moduleResolution":"NodeNext",
+        "rootDir": "./src",
+        "outDir":"./dist",
+        "strict": true,
+        "noUncheckedIndexedAccess":true,
+        "exactOptionalPropertyTypes": true,
     },
     "exclude": [
         "node_modules"
