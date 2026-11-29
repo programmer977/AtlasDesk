@@ -3,7 +3,7 @@
         "module": "NodeNext",
         "target": "es2025",
         "moduleResolution":"NodeNext",
-        "rootDir": "./src",
+        "rootDir": "./apps/api/src",
         "outDir":"./dist",
         "strict": true,
         "noUncheckedIndexedAccess":true,
@@ -14,5 +14,5 @@
         "types":["node"]
     },
     "exclude": ["node_modules"],
-    "include": ["src/**/*.ts"]
+    "include": ["apps/api/src/*.ts"]
 }
