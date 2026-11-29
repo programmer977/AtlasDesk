@@ -1,10 +1,13 @@
 {
-    "name":"TeamFlow API",
+    "name": "TeamFlow API",
     "private": true,
     "description": "TeamFlow API devDependencies and dependencies",
     "types": "module",
-    "scripts":{
-        "dev":"npx watch src/server.ts",
-        "typecheck":"tsc --noEmit"
+    "scripts": {
+        "dev": "npx watch src/server.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "fastify": "^5.12.8"
     }
 }
