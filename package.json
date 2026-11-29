@@ -1,0 +1,24 @@
+{
+  "name": "teamflow",
+  "version": "1.0.0",
+  "description": "TeamFlow: management of organizations, teams, projects, and tasks.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/programmer977/TeamFlow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/programmer977/TeamFlow/issues"
+  },
+  "homepage": "https://github.com/programmer977/TeamFlow#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
