@@ -1,4 +1,10 @@
 {
     "name":"TeamFlow API",
-    "private": true
+    "private": true,
+    "description": "TeamFlow API devDependencies and dependencies",
+    "types": "module",
+    "scripts":{
+        "dev":"npx watch src/server.ts",
+        "typecheck":"tsc --noEmit"
+    }
 }
