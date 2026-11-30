@@ -16,8 +16,8 @@ export function buildApp(){
             body:project
         }
     }, async(request,reply)=>{
-        const dados = request.body;
-        return reply.code(201).send({message:"created"});
+    const {name} = request.body;
+        return reply.code(201).send({message: `created ${name}`});
     })
     
 
