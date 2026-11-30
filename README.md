@@ -7,3 +7,4 @@ TeamFlow: management of organizations, teams, projects, and tasks.
 (29/11/2026) Will be a package.json into the directory api/. To manage better the Fastify and zod dependencies.
 (29/11/2026) Fastify will be used instead of Express. Fastify was installed in api directory.
 (29/11/2026) Fastify now use PORT 3001 , the default 3000 is already used in my environment.
+(30/11/2026) Zod installed to backend validation data.

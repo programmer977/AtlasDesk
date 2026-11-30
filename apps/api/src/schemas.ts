@@ -1,3 +1,6 @@
 import {z} from "zod";
 
-const project = z.string();
+export const project = z.object({
+    name:z.string(),
+    
+});
