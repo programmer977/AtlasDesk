@@ -1,8 +1,8 @@
 {
-    "name": "@teamflow/api",
+    "name": "@AltasDesk/api",
     "private": true,
-    "description": "TeamFlow API devDependencies and dependencies",
-    "types": "module",
+    "description": "AtlasDesk API devDependencies and dependencies",
+    "type": "module",
     "scripts": {
         "dev": "npx tsx watch src/server.ts",
         "typecheck": "tsc --noEmit"
