@@ -1,23 +1,23 @@
 {
-  "name": "teamflow",
-  "version": "1.0.0",
-  "description": "TeamFlow: management of organizations, teams, projects, and tasks.",
+  "name": "AtlasDesk",
+  "version": "0.0.1",
+  "description": "AtlasDesk: Tickets and internal operations plataform.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/programmer977/TeamFlow.git"
+    "url": "git+https://github.com/programmer977/AtlasDesk.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/programmer977/TeamFlow/issues"
+    "url": "https://github.com/programmer977/AtlasDesk/issues"
   },
-  "homepage": "https://github.com/programmer977/TeamFlow#readme",
+  "homepage": "https://github.com/programmer977/AtlasDesk#readme",
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
