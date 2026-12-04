@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import {v4 as uuid} from "uuid";
-import { createDepartmentSchema } from "./modules/schemas.tickets.js";
+import { createDepartmentSchema, ticketsParamsSchema, ticketsQuerySchema, ticketsResponseSchema } from "./modules/schemas.tickets.js";
 const id:string=uuid();
 
 export function buildApp(){
@@ -24,6 +24,15 @@ export function buildApp(){
             return reply.code(201).send({id:id,title:title,description:description});
         }
     );
-    
+    app.get("/tickets/:id",{
+        schema:{
+            params:ticketsParamsSchema,
+            Response:ticketsResponseSchema,
+            }
+        },async(request,reply)=>{
+            const {id} = request.params;
+            return reply.code(200).send({message:"ticket found"});
+        }
+    )
     return app;
 }
