@@ -18,6 +18,9 @@ export function buildApp(){
     }, async(request,reply)=>{
     const {name} = request.body;
         return reply.code(201).send({message: `created ${name}`});
+    });
+    app.get("/api", async()=>{
+        return {name:"AtlasDesk",version:"0.2.0"};
     })
     
 
