@@ -4,8 +4,10 @@
     "description": "AtlasDesk API devDependencies and dependencies",
     "type": "module",
     "scripts": {
-        "dev": "npx tsx watch src/server.ts",
-        "typecheck": "tsc --noEmit"
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/server.js"
     },
     "dependencies": {
         "@fastify/type-provider-zod": "^1.0.3",
