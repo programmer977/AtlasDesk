@@ -20,10 +20,10 @@ export function buildApp(){
             body:createDepartmentSchema,
         }
         }, async(request,reply)=>{
-            const{title,description}=request.body;
-            return reply.code(201).send({title:title,description:description});
+            const{id,title,description}=request.body;
+            return reply.code(201).send({id:id,title:title,description:description});
         }
-    )
+    );
     
     return app;
 }
