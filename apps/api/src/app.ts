@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import {project} from "./schemas.js";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
+import { boolean } from "zod";
 
 
 export function buildApp(){
@@ -30,6 +31,9 @@ export function buildApp(){
     );
     app.get<{ Querystring: { term?: string } }>("/tickets",
     async (request) => {return { filter: request.query.term??null };}
+    );
+    app.post<{ Body: { message : string}}>("/echo",
+        async(request,reply)=>{return reply.code(201).send(request.body.message); }
     );
     
 
