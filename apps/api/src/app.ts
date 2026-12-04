@@ -1,5 +1,5 @@
 import Fastify from "fastify";
-import {project} from "./schemas";
+import {project} from "./schemas.js";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 
 
