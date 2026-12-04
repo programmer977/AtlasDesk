@@ -1,8 +1,8 @@
 import Fastify from "fastify";
 import {project} from "./schemas.js";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
-import { boolean } from "zod";
-
+import {v4 as uuid} from "uuid";
+const id:string=uuid();
 
 export function buildApp(){
     const app = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
@@ -35,7 +35,8 @@ export function buildApp(){
     app.post<{ Body: { message : string}}>("/echo",
         async(request,reply)=>{return reply.code(201).send(request.body.message); }
     );
-    
-
+    app.post<{ Body: {name:string}}>("/company",
+        async(request,reply)=>{return reply.code(201).send({id:id,name:request.body.name}) }
+    );
     return app;
 }
