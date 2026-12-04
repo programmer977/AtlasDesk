@@ -27,7 +27,7 @@ api.patch("/tickets",{
         }
     }, async()=>{return}
 );
-api.patch("/tickets",{
+api.put("/tickets",{
     schema:{
         params:ticketsParamsSchema,
         response:ticketsResponseSchema,
