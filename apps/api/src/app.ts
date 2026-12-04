@@ -21,7 +21,16 @@ export function buildApp(){
     });
     app.get("/api", async()=>{
         return {name:"AtlasDesk",version:"0.2.0"};
-    })
+    });
+    app.get<{ Params: { id: string } }>(
+    "/tickets/:id",
+    async (request) => {
+        return { id: request.params.id };
+    }
+    );
+    app.get<{ Querystring: { term?: string } }>("/tickets",
+    async (request) => {return { filter: request.query.term??null };}
+    );
     
 
     return app;
