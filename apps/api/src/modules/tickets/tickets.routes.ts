@@ -1,8 +1,9 @@
-import Fastify, { fastify } from "fastify";
+import Fastify from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import { createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
+import { getAllTickets } from "./tickets.controller.js";
 
-const api = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
+export const api = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
 api.setValidatorCompiler(validatorCompiler);
 api.setSerializerCompiler(serializerCompiler);
 
@@ -10,8 +11,7 @@ api.get("/tickets",{
     schema:{
         response:ticketsResponseSchema
         }
-    }, async()=>{return}
-);
+    }, async()=>{return});
 api.post("/tickets",{
     schema:{
         body:createTicketSchema,

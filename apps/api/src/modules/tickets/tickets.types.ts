@@ -10,7 +10,7 @@ type TicketPriority =
   | "high"
   | "critical";
 
-interface Ticket {
+export interface Ticket {
   id: string;
   title: string;
   description: string;
