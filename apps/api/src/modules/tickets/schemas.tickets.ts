@@ -4,11 +4,9 @@ export const priority = z.enum(["low","medium","high","critical"]);
 export const status = z.enum(["open","in_progress","resolved","closed"]);
 
 export const createTicketSchema = z.strictObject({
-    id:z.uuid(),
     title:z.string().min(3).max(100).trim(),
     description:z.string().min(10).max(2000).trim(),
-    ticketPriority:priority,
-    ticketStatus:status,
+    priority:priority,
 });
 
 export type CreateTicketInput = z.infer<typeof createTicketSchema>;
