@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import { createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
-import { getAllTickets } from "./tickets.controller.js";
+import { createTicketController, getAllTickets } from "./tickets.controller.js";
 
 export const api = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
 api.setValidatorCompiler(validatorCompiler);
@@ -17,8 +17,7 @@ api.post("/tickets",{
         body:createTicketSchema,
         response:ticketsResponseSchema
         }
-    }, async()=>{return}
-);
+    }, createTicketController);
 api.patch("/tickets",{
     schema:{
         params:ticketsParamsSchema,

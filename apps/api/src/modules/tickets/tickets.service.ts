@@ -1,6 +1,7 @@
 import { getTicketRepository } from "./tickets.repository.js";
 import {Ticket,createTicketInput} from "./tickets.types.js";
 import { randomUUID } from "node:crypto";
+import {create} from "./tickets.repository.js";
 
 export async function getTicketService() {
     const result = await getTicketRepository();
@@ -13,4 +14,5 @@ export async function createTicketService(input:createTicketInput){
     status: "open",
     createdAt: new Date(),
   };
+  return create(ticket);
 }
