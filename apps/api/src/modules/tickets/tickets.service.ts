@@ -1,7 +1,16 @@
-import fastify,{FastifyReply,FastifyRequest} from "fastify";
 import { getTicketRepository } from "./tickets.repository.js";
+import {Ticket,createTicketInput} from "./tickets.types.js";
+import { randomUUID } from "node:crypto";
 
 export async function getTicketService() {
     const result = await getTicketRepository();
     return result;
+}
+export async function createTicketService(input:createTicketInput){
+    const ticket: Ticket = {
+    id: randomUUID(),
+    ...input,
+    status: "open",
+    createdAt: new Date(),
+  };
 }

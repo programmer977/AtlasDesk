@@ -1,14 +1,6 @@
-type TicketStatus =
-  | "open"
-  | "in_progress"
-  | "resolved"
-  | "closed";
+type TicketStatus =| "open"| "in_progress"| "resolved"| "closed";
 
-type TicketPriority =
-  | "low"
-  | "medium"
-  | "high"
-  | "critical";
+type TicketPriority =| "low"| "medium"| "high"| "critical";
 
 export interface Ticket {
   id: string;
@@ -17,4 +9,9 @@ export interface Ticket {
   status: TicketStatus;
   priority: TicketPriority;
   createdAt: Date;
+}
+export interface createTicketInput {
+    title:string,
+    description:string,
+    priority:TicketPriority
 }
