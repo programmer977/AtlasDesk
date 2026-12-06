@@ -1,43 +1,48 @@
-import Fastify from "fastify";
-import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
+import { FastifyInstance } from "fastify";
+import {ZodTypeProvider} from "@fastify/type-provider-zod";
 import {CreateTicketInput, createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
-import { createTicketController, getAllTickets } from "./tickets.controller.js";
+import { createTicketController } from "./tickets.controller.js";
 
-export const api = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
-api.setValidatorCompiler(validatorCompiler);
-api.setSerializerCompiler(serializerCompiler);
+export async function ticketsRoutes(fastify:FastifyInstance){
+    const api = fastify.withTypeProvider<ZodTypeProvider>();
 
-api.get("/tickets",{
+    api.get("/tickets",{
     schema:{
-        response:ticketsResponseSchema.array()
+        response:{200:ticketsResponseSchema.array()}
         }
-    }, async()=>{return});
-api.post("/tickets",{
-    schema:{
-        body:createTicketSchema,
-        response:ticketsResponseSchema
-        }
-    }, createTicketController);
-api.patch("/tickets",{
-    schema:{
-        params:ticketsParamsSchema,
-        querystring:ticketsQuerySchema,
-        response:ticketsResponseSchema
-        }
-    }, async()=>{return}
-);
-api.put("/tickets",{
-    schema:{
-        params:ticketsParamsSchema,
-        response:ticketsResponseSchema,
-        body:createTicketSchema
-        }
-    }, async()=>{return}
-);
-api.delete("/tickets",{
-    schema:{
-        params:ticketsParamsSchema
-        }
-    }, async()=>{return}
-);
+    }, async()=>{return[]});
+    api.post("/tickets",{
+        schema:{
+            body:createTicketSchema,
+            response:{
+                201:ticketsResponseSchema
+            }
+            }
+        }, createTicketController);
+    api.patch("/tickets",{
+        schema:{
+            params:ticketsParamsSchema,
+            querystring:ticketsQuerySchema,
+            response:{
+                200:ticketsResponseSchema}
+            }
+        }, async()=>{return}
+    );
+    api.put("/tickets",{
+        schema:{
+            params:ticketsParamsSchema,
+            response:{200:ticketsResponseSchema},
+            body:createTicketSchema
+            }
+        }, async()=>{return}
+    );
+    api.delete("/tickets",{
+        schema:{
+            params:ticketsParamsSchema,
+            response:{204:ticketsResponseSchema}
+            }
+        }, async()=>{return}
+    );
+}
+
 

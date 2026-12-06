@@ -29,4 +29,4 @@ export const ticketsResponseSchema = z.strictObject({
 export const ticketsQuerySchema = z.strictObject({
     statusQuery:status,
     priorityQuery:priority
-})
+}).optional()
