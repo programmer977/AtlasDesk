@@ -1,6 +1,10 @@
 # AtlasDesk
 AtlasDesk: Ticket and internal operations management platform.
 
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-000000?style=for-the-badge&logo=zod&logoColor=3068B7)
+![Fastify](https://img.shields.io/badge/Fastify-000000?style=for-the-badge&logo=fastify&logoColor=white)   
+
 ## Product Evolution
 ### 1. Ticket Management
 Creation, viewing, updating, priorities, and comments.
