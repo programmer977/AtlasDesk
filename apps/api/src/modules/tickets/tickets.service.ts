@@ -6,7 +6,7 @@ import { CreateTicketInput } from "./schemas.tickets.js";
 
 
 export async function getTicketService() {
-    const result = await getTicketRepository();
+    const result:Ticket[] = await getTicketRepository();
     return result;
 }
 export async function createTicketService(input:CreateTicketInput):Promise<Ticket>{

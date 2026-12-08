@@ -1,7 +1,7 @@
 import { FastifyInstance } from "fastify";
 import {ZodTypeProvider} from "@fastify/type-provider-zod";
 import {CreateTicketInput, createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
-import { createTicketController } from "./tickets.controller.js";
+import { createTicketController, getAllTickets } from "./tickets.controller.js";
 
 export async function ticketsRoutes(fastify:FastifyInstance){
     const api = fastify.withTypeProvider<ZodTypeProvider>();
@@ -10,7 +10,7 @@ export async function ticketsRoutes(fastify:FastifyInstance){
     schema:{
         response:{200:ticketsResponseSchema.array()}
         }
-    }, async()=>{return[]});
+    }, getAllTickets);
     api.post("/tickets",{
         schema:{
             body:createTicketSchema,
