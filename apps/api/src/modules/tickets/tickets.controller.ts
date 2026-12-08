@@ -1,5 +1,5 @@
-import { createTicketService, getTicketService,patchTicketService } from "./tickets.service.js";
-import {Ticket } from "./tickets.types.js";
+import { createTicketService, getTicketService,patchTicketService, putTicketService } from "./tickets.service.js";
+import {Ticket} from "./tickets.types.js";
 import { FastifyRequest,FastifyReply } from "fastify";
 import { CreateTicketInput,Params,Query } from "./schemas.tickets.js";
 
@@ -15,4 +15,8 @@ export async function patchTicketController(request:FastifyRequest<{Params:Param
     const result:Ticket|void = await patchTicketService(request.params,request.query);
     return reply.code(200).send(result);
 };
+export async function putTicketController(request:FastifyRequest<{Body:CreateTicketInput,Params:Params}>,reply:FastifyReply){
+    const result:Ticket|void = await putTicketService();
+    return reply.code(200).send(result);
+}
 

@@ -1,6 +1,6 @@
 import { FastifyInstance } from "fastify";
 import {ZodTypeProvider} from "@fastify/type-provider-zod";
-import {CreateTicketInput, createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
+import {createTicketSchema,ticketsParamsSchema,ticketsQuerySchema,ticketsResponseSchema } from "./schemas.tickets.js";
 import { createTicketController, getAllTickets } from "./tickets.controller.js";
 
 export async function ticketsRoutes(fastify:FastifyInstance){
