@@ -9,8 +9,6 @@ export const createTicketSchema = z.strictObject({
     priority:priority,
 });
 
-export type CreateTicketInput = z.infer<typeof createTicketSchema>;
-
 export const createDepartmentSchema = z.strictObject({
     id:z.uuid(),
     title:z.string().min(3).max(60).trim(),
@@ -31,5 +29,9 @@ export const ticketsQuerySchema = z.strictObject({
     statusQuery:status,
     priorityQuery:priority
 }).optional()
+
+export type CreateTicketInput = z.infer<typeof createTicketSchema>;
+export type Params = z.infer<typeof ticketsParamsSchema>;
+export type Query = z.infer<typeof ticketsQuerySchema>;
 
 

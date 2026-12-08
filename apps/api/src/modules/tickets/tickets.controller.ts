@@ -1,11 +1,7 @@
 import { createTicketService, getTicketService,patchTicketService } from "./tickets.service.js";
-import { z } from 'zod';
 import {Ticket } from "./tickets.types.js";
 import { FastifyRequest,FastifyReply } from "fastify";
-import { CreateTicketInput,ticketsParamsSchema,ticketsQuerySchema } from "./schemas.tickets.js";
-
-export type Params = z.infer<typeof ticketsParamsSchema>;
-export type Query = z.infer<typeof ticketsQuerySchema>;
+import { CreateTicketInput,Params,Query } from "./schemas.tickets.js";
 
 export async function getAllTickets(request:FastifyRequest,reply:FastifyReply){
     const result:Ticket[] = await getTicketService();
