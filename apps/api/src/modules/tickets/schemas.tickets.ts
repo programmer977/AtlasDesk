@@ -23,10 +23,13 @@ export const ticketsResponseSchema = z.strictObject({
     id:z.uuid(),
     title:z.string().min(3).max(100).trim(),
     description:z.string().min(10).max(2000).trim(),
-    ticketPriority:priority,
-    ticketStatus:status,
+    createdAt: z.coerce.date(), 
+    priority:priority,
+    status:status,
 });
 export const ticketsQuerySchema = z.strictObject({
     statusQuery:status,
     priorityQuery:priority
 }).optional()
+
+

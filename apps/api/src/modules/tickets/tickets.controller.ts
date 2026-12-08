@@ -7,7 +7,7 @@ import { CreateTicketInput,ticketsParamsSchema,ticketsQuerySchema } from "./sche
 export type Params = z.infer<typeof ticketsParamsSchema>;
 export type Query = z.infer<typeof ticketsQuerySchema>;
 
-export async function getAllTickets(reply:FastifyReply){
+export async function getAllTickets(request:FastifyRequest,reply:FastifyReply){
     const result:Ticket[] = await getTicketService();
     return reply.code(200).send(result);
 };
