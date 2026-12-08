@@ -3,7 +3,8 @@ export interface Ticket {
   id: string;
   title: string;
   description: string;
-  ticketPriority: "low" | "medium" | "high" | "critical";
-  ticketStatus: "open" | "in_progress" | "resolved" | "closed";
+  priority: "low" | "medium" | "high" | "critical";
+  createdAt:Date;
+  status: "open" | "in_progress" | "resolved" | "closed";
 }   
 

@@ -23,11 +23,9 @@ export async function ticketsRoutes(fastify:FastifyInstance){
         schema:{
             params:ticketsParamsSchema,
             querystring:ticketsQuerySchema,
-            response:{
-                200:ticketsResponseSchema}
+            response:{200:ticketsResponseSchema}
             }
-        }, async()=>{return}
-    );
+        }, async()=>{return});
     api.put("/tickets",{
         schema:{
             params:ticketsParamsSchema,

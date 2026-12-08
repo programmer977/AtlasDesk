@@ -1,11 +1,15 @@
 import { Ticket } from "./tickets.types.js";
 import { ticketsRepository } from "./tickets.mapper.js";
+import type { Params,Query } from "./tickets.controller.js";
 
 export async function getTicketRepository(){
     const  ticketsArray:Ticket[] = ticketsRepository;
     return ticketsArray;
 };
-export async function create(ticket: Ticket): Promise<Ticket> {
+export async function postTicketRepository(ticket: Ticket): Promise<Ticket> {
     ticketsRepository.push(ticket); 
     return ticket;
+};
+export async function patchTicketRepository(params:Params,query:Query){
+    return;
 };
