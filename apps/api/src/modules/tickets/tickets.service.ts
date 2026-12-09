@@ -1,4 +1,4 @@
-import { getTicketRepository,postTicketRepository,patchTicketRepository, putTicketRepository } from "./tickets.repository.js";
+import { getTicketRepository,postTicketRepository,patchTicketRepository, putTicketRepository, getTicketByIdRepository, deleteTicketRepository } from "./tickets.repository.js";
 import {Ticket} from "./tickets.types.js";
 import { randomUUID } from "node:crypto";
 import { CreateTicketInput,Params,Query } from "./schemas.tickets.js";
@@ -24,8 +24,8 @@ export async function putTicketService(body:CreateTicketInput,params:Params){
   return putTicketRepository(body,params);
 };
 export async function getTicketByIdService(params:Params){
-  return;
+  return getTicketByIdRepository(params);
 };
 export async function deleteTicketService(params:Params){
-  return;
+  return deleteTicketRepository(params);
 }

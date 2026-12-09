@@ -24,7 +24,6 @@ export async function getTicketByIdController(request:FastifyRequest<{Params:Par
     return reply.code(200).send(result);
 }
 export async function deleteTicketController(request:FastifyRequest<{Params:Params}>,reply:FastifyReply){
-    const result:Ticket|void = await deleteTicketService(request.params);
     return reply.code(204);
-}
+};
 
