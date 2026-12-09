@@ -35,7 +35,7 @@ export async function ticketsRoutes(fastify:FastifyInstance){
         }, putTicketController);
     api.get("/tickets/:id",{
         schema:{
-            response:ticketsResponseSchema
+            response:{200:ticketsResponseSchema}
             }
         }, getTicketByIdController);
     api.delete("/tickets/:id",{
