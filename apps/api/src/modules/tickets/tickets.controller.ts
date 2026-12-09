@@ -1,4 +1,4 @@
-import { createTicketService, getTicketService,patchTicketService, putTicketService } from "./tickets.service.js";
+import { createTicketService, deleteTicketService, getTicketByIdService, getTicketService,patchTicketService, putTicketService } from "./tickets.service.js";
 import {Ticket} from "./tickets.types.js";
 import { FastifyRequest,FastifyReply } from "fastify";
 import { CreateTicketInput,Params,Query } from "./schemas.tickets.js";
@@ -19,10 +19,12 @@ export async function putTicketController(request:FastifyRequest<{Body:CreateTic
     const result:Ticket|void = await putTicketService();
     return reply.code(200).send(result);
 };
-export async function getTicketByIdController(){
-    return;
+export async function getTicketByIdController(request:FastifyRequest<{Params:Params}>,reply:FastifyReply){
+    const result:Ticket|void = await getTicketByIdService();
+    return reply.code(200).send(result);
 }
-export async function deleteTicketController(){
-    return;
+export async function deleteTicketController(request:FastifyRequest<{Params:Params}>,reply:FastifyReply){
+    const result:Ticket|void = await deleteTicketService();
+    return reply.code(204);
 }
 
