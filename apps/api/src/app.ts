@@ -1,4 +1,4 @@
-import Fastify from "fastify";
+import Fastify, { FastifyError } from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
 import {AppError} from "../src/shared/errors/app-error.js"
@@ -13,10 +13,16 @@ export async function buildApp(){
     app.get("/api", async()=>{return {name:"AtlasDesk",version:"0.2.0"};});
     await app.register(ticketsRoutes,{prefix:"/api/v1"});
 
-    app.setErrorHandler((error, request, reply) => {
+    app.setErrorHandler((error:FastifyError, request, reply) => {
     if (error instanceof AppError) {
         return reply.code(error.statusCode).send({code: error.code,message: error.message});
-    }
+        };
+    if (error.validation) {
+        return reply.code(400).send({code: "VALIDATION_ERROR",message: "Dados inválidos"});
+        }
+    request.log.error({ err: error }, "Falha inesperada");
+
+    return reply.code(500).send({code: "INTERNAL_ERROR",message: "Erro interno do servidor"});
     });
 
     return app;
