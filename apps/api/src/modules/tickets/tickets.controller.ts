@@ -22,4 +22,7 @@ export async function putTicketController(request:FastifyRequest<{Body:CreateTic
 export async function getTicketByIdController(){
     return;
 }
+export async function deleteTicketController(){
+    return;
+}
 

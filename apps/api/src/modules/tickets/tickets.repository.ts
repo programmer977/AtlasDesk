@@ -19,3 +19,6 @@ export async function putTicketRepository(){
 export async function getTicketByIdRepository(){
     return;
 }
+export async function deleteTicketRepository(){
+    return;
+}

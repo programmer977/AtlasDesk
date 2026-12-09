@@ -22,7 +22,10 @@ export async function patchTicketService(params:Params,query:Query){
 };
 export async function putTicketService(){
   return putTicketRepository();
-}
+};
 export async function getTicketByIdService(){
+  return;
+};
+export async function deleteTicketService(){
   return;
 }

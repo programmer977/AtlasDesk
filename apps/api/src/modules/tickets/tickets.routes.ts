@@ -19,14 +19,14 @@ export async function ticketsRoutes(fastify:FastifyInstance){
             }
             }
         }, createTicketController);
-    api.patch("/tickets",{
+    api.patch("/tickets/:id",{
         schema:{
             params:ticketsParamsSchema,
             querystring:ticketsQuerySchema,
             response:{200:ticketsResponseSchema}
             }
         }, async()=>{return});
-    api.put("/tickets",{
+    api.put("/tickets/:id",{
         schema:{
             params:ticketsParamsSchema,
             response:{200:ticketsResponseSchema},
@@ -40,7 +40,7 @@ export async function ticketsRoutes(fastify:FastifyInstance){
             }
         }, async()=>{return}
     );
-    api.delete("/tickets",{
+    api.delete("/tickets/:id",{
         schema:{
             params:ticketsParamsSchema,
             response:{204:ticketsResponseSchema}
