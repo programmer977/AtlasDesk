@@ -20,12 +20,12 @@ export async function createTicketService(input:CreateTicketInput):Promise<Ticke
 export async function patchTicketService(params:Params,query:Query){
   return patchTicketRepository(params,query);
 };
-export async function putTicketService(){
-  return putTicketRepository();
+export async function putTicketService(body:CreateTicketInput,params:Params){
+  return putTicketRepository(body,params);
 };
-export async function getTicketByIdService(){
+export async function getTicketByIdService(params:Params){
   return;
 };
-export async function deleteTicketService(){
+export async function deleteTicketService(params:Params){
   return;
 }
