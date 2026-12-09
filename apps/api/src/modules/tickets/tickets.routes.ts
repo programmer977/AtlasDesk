@@ -34,6 +34,12 @@ export async function ticketsRoutes(fastify:FastifyInstance){
             }
         }, async()=>{return}
     );
+    api.get("/tickets/:id",{
+        schema:{
+            response:ticketsResponseSchema
+            }
+        }, async()=>{return}
+    );
     api.delete("/tickets",{
         schema:{
             params:ticketsParamsSchema,

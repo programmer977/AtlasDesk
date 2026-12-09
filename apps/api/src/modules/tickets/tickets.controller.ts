@@ -18,5 +18,8 @@ export async function patchTicketController(request:FastifyRequest<{Params:Param
 export async function putTicketController(request:FastifyRequest<{Body:CreateTicketInput,Params:Params}>,reply:FastifyReply){
     const result:Ticket|void = await putTicketService();
     return reply.code(200).send(result);
+};
+export async function getTicketByIdController(){
+    return;
 }
 

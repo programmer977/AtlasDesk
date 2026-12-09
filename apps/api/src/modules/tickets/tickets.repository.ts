@@ -16,3 +16,6 @@ export async function patchTicketRepository(params:Params,query:Query){
 export async function putTicketRepository(){
     return;
 }
+export async function getTicketByIdRepository(){
+    return;
+}
