@@ -1,9 +1,10 @@
 import { buildApp } from "./app.js";
+import { env } from "../src/shared/config/env.js";
 
 async function start(){
     const app = buildApp();
     try{
-        await (await app).listen({port:3001,host:"127.0.0.1"});
+        await (await app).listen({port:env.PORT,host:env.HOST});
     }catch(error){
         (await app).log.error(error);
         process.exitCode=1;
