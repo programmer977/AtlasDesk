@@ -47,4 +47,17 @@ Recording incidents, identified vulnerabilities, and tracking fixes.
 Containers, test automation, code analysis, and deployment pipelines.
 ### 5. Security and Observability
 Auditing, monitoring, operation tracking, and diagnostics.
-
+| Module | Features |
+|---|---|
+| Users | Registration, login, logout and profile management |
+| Organizations | Companies with isolated users and data |
+| Authorization | Administrator, Attendant and Requester Profiles |
+| Calls | Creation, editing, attribution, and closing |
+| Priorities | Low, medium, high and critical |
+| States | Open, ongoing, resolved and closed |
+| Comments | Conversations linked to calls |
+| Search | Search, sorting, filters and pagination |
+| Dashboard | Indicators, charts and reports |
+| Notifications | Relevant update notices |
+| Audit | History of important changes |
+| Files | Attachments with access restrictions |   
