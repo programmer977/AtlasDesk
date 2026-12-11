@@ -18,11 +18,14 @@ export async function buildApp(){
         return reply.code(error.statusCode).send({code: error.code,message: error.message});
         };
     if (error.validation) {
-        return reply.code(400).send({code: "VALIDATION_ERROR",message: "Dados inválidos"});
-        }
+        return reply.code(400).send({code: "VALIDATION_ERROR",message: "Invalid Data"});
+        };
     request.log.error({ err: error }, "Falha inesperada");
+    return reply.code(500).send({code: "INTERNAL_ERROR",message: "Internal error in server"});
+    });
 
-    return reply.code(500).send({code: "INTERNAL_ERROR",message: "Erro interno do servidor"});
+    app.setNotFoundHandler((_request, reply) => {
+    return reply.code(404).send({code: "ROUTE_NOT_FOUND",message: "Route not found"});
     });
 
     return app;
