@@ -20,7 +20,7 @@ export async function buildApp(){
     if (error.validation) {
         return reply.code(400).send({code: "VALIDATION_ERROR",message: "Invalid Data"});
         };
-        request.log.error({ err: error }, "Falha inesperada");
+        request.log.error({ err: error }, "Unexpected fail");
         return reply.code(500).send({code: "INTERNAL_ERROR",message: "Internal error in server"});
     });
 
