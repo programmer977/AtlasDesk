@@ -2,6 +2,10 @@ import Fastify, { FastifyError } from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
 import {AppError} from "../src/shared/errors/app-error.js"
+import swagger from "@fastify/swagger";
+import swaggerUI from "@fastify/swagger-ui";
+import { jsonSchemaTransform,jsonSchemaTransformObject } from "@fastify/type-provider-zod";
+import { transform } from "zod";
 
 
 export async function buildApp(){
@@ -27,6 +31,15 @@ export async function buildApp(){
     app.setNotFoundHandler((_request, reply) => {
     return reply.code(404).send({code: "ROUTE_NOT_FOUND",message: "Route not found"});
     });
+
+    app.register(swagger,{
+        openapi:{
+            info:{
+                title:"AtlasDesk API",
+                version:"0.2.0"
+                }
+            },transform:jsonSchemaTransform,transformObject: jsonSchemaTransformObject
+        });
 
     return app;
 }
