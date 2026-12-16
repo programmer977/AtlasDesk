@@ -14,11 +14,11 @@ export async function buildApp(){
     await app.register(ticketsRoutes,{prefix:"/api/v1"});
 
     app.setErrorHandler((error:FastifyError, request, reply) => {
+     if (error.validation) {
+        return reply.code(400).send({code: "VALIDATION_ERROR",message: "Invalid Data"});
+        };
     if (error instanceof AppError) {
         return reply.code(error.statusCode).send({code: error.code,message: error.message});
-        };
-    if (error.validation) {
-        return reply.code(400).send({code: "VALIDATION_ERROR",message: "Invalid Data"});
         };
         request.log.error({ err: error }, "Unexpected fail");
         return reply.code(500).send({code: "INTERNAL_ERROR",message: "Internal error in server"});
