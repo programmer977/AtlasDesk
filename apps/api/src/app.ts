@@ -2,11 +2,9 @@ import Fastify, { FastifyError } from "fastify";
 import {ZodTypeProvider,validatorCompiler, serializerCompiler } from "@fastify/type-provider-zod";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
 import {AppError} from "../src/shared/errors/app-error.js"
-import swagger from "@fastify/swagger";
+import { fastifySwagger } from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
-import { jsonSchemaTransform,jsonSchemaTransformObject } from "@fastify/type-provider-zod";
-import { transform } from "zod";
-
+import {jsonSchemaTransform,jsonSchemaTransformObject } from "@fastify/type-provider-zod";
 
 export async function buildApp(){
     const app = Fastify({logger:true}).withTypeProvider<ZodTypeProvider>();
@@ -15,7 +13,6 @@ export async function buildApp(){
 
     app.get("/health", async()=>{return {status:"ok"};});
     app.get("/api", async()=>{return {name:"AtlasDesk",version:"0.2.0"};});
-    await app.register(ticketsRoutes,{prefix:"/api/v1"});
 
     app.setErrorHandler((error:FastifyError, request, reply) => {
      if (error.validation) {
@@ -32,15 +29,21 @@ export async function buildApp(){
     return reply.code(404).send({code: "ROUTE_NOT_FOUND",message: "Route not found"});
     });
 
-    await app.register(swagger,{
+    await app.register(fastifySwagger,{
         openapi:{
             info:{
                 title:"AtlasDesk API",
-                version:"0.2.0"
-                }
+                version:"0.2.0",
+                description:"API for AtlasDesk app",
+                },
+                tags:[{name:"Tickets",description:"Ticket system to companies"},
+                    {name:"Comments",description:"Comments system to tickets"}
+                ]
             },transform:jsonSchemaTransform,transformObject: jsonSchemaTransformObject
         });
     await app.register(swaggerUI,{routePrefix:"/docs"});
+
+    await app.register(ticketsRoutes,{prefix:"/api/v1"});
 
     return app;
 }
