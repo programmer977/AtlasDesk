@@ -32,7 +32,7 @@ export async function buildApp(){
     return reply.code(404).send({code: "ROUTE_NOT_FOUND",message: "Route not found"});
     });
 
-    app.register(swagger,{
+    await app.register(swagger,{
         openapi:{
             info:{
                 title:"AtlasDesk API",
@@ -40,6 +40,7 @@ export async function buildApp(){
                 }
             },transform:jsonSchemaTransform,transformObject: jsonSchemaTransformObject
         });
+    await app.register(swaggerUI,{routePrefix:"/docs"});
 
     return app;
 }
