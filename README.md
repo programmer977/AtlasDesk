@@ -93,7 +93,6 @@ Auditing, monitoring, operation tracking, and diagnostics.
 | Monitoring | Structured logs, metrics and fault diagnosis |
 
 ## Database schema
-
 erDiagram
 
     USERS {
