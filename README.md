@@ -92,3 +92,84 @@ Auditing, monitoring, operation tracking, and diagnostics.
 | Infrastructure | Containers, HTTPS, CI/CD and persistent banking |
 | Monitoring | Structured logs, metrics and fault diagnosis |
 
+## Database Schema
+
+```mermaid
+erDiagram
+    USERS {
+        UUID id PK
+        TEXT name
+        TEXT email UK
+        TEXT password_hash
+        TIMESTAMPTZ created_at
+    }
+    ORGANIZATIONS {
+        UUID id PK
+        TEXT name
+    }
+    ORGANIZATION_MEMBERS {
+        UUID user_id PK, FK
+        UUID organization_id PK, FK
+        TEXT role
+    }
+    SESSIONS {
+        UUID id PK
+        UUID user_id FK
+        TEXT token_hash UK
+        TIMESTAMPTZ expires_at
+        TIMESTAMPTZ revoked_at
+        TIMESTAMPTZ created_at
+    }
+    DEPARTMENTS {
+        UUID id PK
+        UUID organization_id FK
+        VARCHAR name
+        VARCHAR code
+        TEXT description
+        BOOLEAN is_active
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    TICKETS {
+        UUID id PK
+        UUID organization_id FK
+        UUID department_id FK
+        UUID requester_id FK
+        UUID assignee_id FK
+        VARCHAR title
+        TEXT description
+        TEXT status
+        TEXT priority
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ archived_at
+    }
+    COMMENTS {
+        UUID id PK
+        UUID ticket_id FK
+        UUID author_id FK
+        TEXT content
+        TIMESTAMPTZ created_at
+    }
+    TICKET_EVENTS {
+        UUID id PK
+        UUID ticket_id FK
+        UUID actor_id FK
+        TEXT event_type
+        TIMESTAMPTZ created_at
+    }
+
+    USERS ||--o{ ORGANIZATION_MEMBERS : "has memberships"
+    ORGANIZATIONS ||--o{ ORGANIZATION_MEMBERS : "has members"
+    USERS ||--o{ SESSIONS : "owns"
+    ORGANIZATIONS ||--o{ DEPARTMENTS : "contains"
+    ORGANIZATIONS ||--o{ TICKETS : "owns"
+    DEPARTMENTS o|--o{ TICKETS : "classifies"
+    USERS ||--o{ TICKETS : "creates as requester"
+    USERS o|--o{ TICKETS : "handles as assignee"
+    TICKETS ||--o{ COMMENTS : "has"
+    USERS ||--o{ COMMENTS : "writes"
+    TICKETS ||--o{ TICKET_EVENTS : "generates"
+    USERS ||--o{ TICKET_EVENTS : "performs"
+```
+
