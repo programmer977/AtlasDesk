@@ -7,7 +7,9 @@ atlasdesk/
 │   ├── api/
 │   │   ├── src/
 |   |   |   └── modules/
-|   |   |       └── tickets/
+|   |   |       ├── tickets/
+|   |   |       ├── comments/
+|   |   |       └── departments/
 |   |   |
 │   │   └── package.json
 │   │
